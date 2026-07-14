@@ -1,0 +1,102 @@
+<div class="login-wrapper">
+  <div class="login-left">
+    <div class="brand-content">
+      <div class="brand-icon">
+        <mat-icon>rocket_launch</mat-icon>
+      </div>
+      <h1>Proyecto DAWA</h1>
+      <p>Plataforma de gestión moderna y eficiente para tu equipo.</p>
+      <div class="feature-list">
+        <div class="feature-item">
+          <mat-icon>check_circle</mat-icon>
+          <span>Panel de control intuitivo</span>
+        </div>
+        <div class="feature-item">
+          <mat-icon>check_circle</mat-icon>
+          <span>Reportes en tiempo real</span>
+        </div>
+        <div class="feature-item">
+          <mat-icon>check_circle</mat-icon>
+          <span>Seguridad avanzada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <mat-card class="login-card" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Iniciar Sesión</mat-card-title>
+        <mat-card-subtitle>Ingresa tus credenciales para continuar</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form (ngSubmit)="onSubmit()" class="login-form">
+
+          @if (errorMessage) {
+            <div class="error-banner">
+              <mat-icon>error_outline</mat-icon>
+              <span>{{ errorMessage }}</span>
+            </div>
+          }
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Correo electrónico</mat-label>
+            <input
+              matInput
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              placeholder="ejemplo@correo.com"
+              required
+            />
+            <mat-icon matPrefix>email</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contraseña</mat-label>
+            <input
+              matInput
+              [type]="hidePassword ? 'password' : 'text'"
+              [(ngModel)]="password"
+              name="password"
+              placeholder="Ingresa tu contraseña"
+              required
+            />
+            <mat-icon matPrefix>lock</mat-icon>
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="togglePasswordVisibility()"
+            >
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </mat-form-field>
+
+          <div class="form-options">
+            <mat-checkbox [(ngModel)]="rememberMe" name="rememberMe" color="primary">
+              Recordarme
+            </mat-checkbox>
+            <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            class="login-button full-width"
+            [disabled]="isLoading"
+          >
+            @if (isLoading) {
+              <mat-spinner diameter="22" color="accent"></mat-spinner>
+            } @else {
+              Ingresar
+            }
+          </button>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
